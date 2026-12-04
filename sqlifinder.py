@@ -43,10 +43,10 @@ def concatenate_list_data(list, result):
 def main():
     parser = argparse.ArgumentParser(description='xssfinder - a xss scanner tool')
     parser.add_argument('-d', '--domain', help = 'Domain name of the target [ex. example.com]', required=True)
-    parser.add_argument('-s', '--subs', help = 'Set false or true [ex: --subs False]', default=False)
+    parser.add_argument('-s', '--subs', help='Search subdomains in the Wayback Machine', action='store_true')
     args = parser.parse_args()
 
-    if args.subs == True:
+    if args.subs:
         url = f"http://web.archive.org/cdx/search/cdx?url=*.{args.domain}/*&output=txt&fl=original&collapse=urlkey&page=/"
     else:
         url = f"http://web.archive.org/cdx/search/cdx?url={args.domain}/*&output=txt&fl=original&collapse=urlkey&page=/"
